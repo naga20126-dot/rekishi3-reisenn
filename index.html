@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iLiFE!全力応援！現代史アタック - メンバー別</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;700;900&family=Noto+Sans+JP:wght=700;900;display=swap" rel="stylesheet">
+    <style>
+        /* Interと日本語フォントの指定 */
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* メンバーカラーに基づくカスタムボタンホバースタイル */
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .tab-button.active {
+            font-weight: 900;
+            position: relative;
+            z-index: 10;
+            border-bottom-color: transparent !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .tab-content-card {
+            min-height: 400px;
+        }
+        /* iLiFE!暗記法セクションのスタイル */
+        .ilife-story p {
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .member-comment {
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .history-fact {
+            /* 受験対策として重要なキーワードを強調（共通テスト/私大レベル） */
+            font-weight: 900;
+            color: #ec4899; /* Pink-600 */
+            text-shadow: 0 0 1px rgba(236, 72, 153, 0.5);
+        }
+        .callout-header {
+             font-family: 'Noto Sans JP', sans-serif;
+             letter-spacing: 0.05em;
+             background: linear-gradient(135deg, #ec4899, #f97316); /* Pink to Orange Gradient */
+             -webkit-background-clip: text;
+             -webkit-text-fill-color: transparent;
+             display: inline-block;
+        }
+        .quiz-option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        /* 受験ハイレベル知識の強調スタイル */
+        .exam-fact-card {
+            background-color: #fee2e2; /* Red-100 */
+            border-left-color: #dc2626; /* Red-600 */
+        }
+        .exam-fact-title {
+            color: #b91c1c; /* Red-700 */
+        }
+        .quiz-container {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <div id="app" class="max-w-5xl mx-auto">
+        <header class="mb-10 p-8 bg-white rounded-2xl shadow-2xl border-b-8 border-pink-500 transform hover:scale-[1.01] transition duration-300">
+            <h1 class="text-4xl md:text-5xl font-extrabold callout-header mb-3">iLiFE!全力応援！メンバー別 現代史アタック🔥</h1>
+            <p class="text-lg text-gray-700 font-medium">✨【大学受験・共通テスト対応】クイズ増量！知識の定着と思考力を鍛えよう！✨</p>
+        </header>
+
+        <main>
+            <!-- タブメニューエリア -->
+            <div id="tab-menu" class="flex flex-wrap gap-2 md:gap-4 justify-center mb-0">
+                <!-- JSでボタンが挿入されます -->
+            </div>
+
+            <!-- タブコンテンツエリア -->
+            <div id="tab-content-area" class="p-6 md:p-10 bg-white border-4 border-t-0 border-pink-300 rounded-b-2xl rounded-tr-2xl shadow-xl tab-content-card">
+                <!-- JSでコンテンツが挿入されます -->
+            </div>
+        </main>
+        
+        <footer class="mt-10 p-4 text-center text-gray-600 border-t border-gray-200">
+            <p class="font-bold text-pink-500 text-lg">諦めないで！歴史は暗記じゃなく、ストーリーだよ！</p>
+            <p class="text-sm">全ての出来事はメンバーのカラーと熱意につながってる！最後まで走り抜けよう！</p>
+        </footer>
+    </div>
+
+    <script>
+        // メンバー単位でデータ構造を再構成し、クイズを配列として持つ
+        const memberData = [
+            {
+                name: "心花りり",
+                color: "bg-red-500",
+                theme: "熱血対決！新冷戦 (1980年代)",
+                comment: "りりの熱い想いは誰にも止められないの！アメリカの**レーガン**大統領が**新冷戦**っていう対決姿勢を見せたのと同じ！歴史も真っ向勝負よ！",
+                facts: [
+                    { title: "📝 基本事実：レーガンの「悪の帝国」発言", type: 'basic', detail: "アメリカの**レーガン**大統領（共和党）がソ連を「悪の帝国」と呼び、軍備増強競争（特に**SDI**）を通じてソ連に対決姿勢を見せた時期。" },
+                    { title: "🚨 受験ハイレベル知識：SDIとデタントの終焉", type: 'exam', detail: "**SDI（戦略防衛構想）**は、宇宙空間からの核ミサイル迎撃システム構想で、「**スター・ウォーズ計画**」とも呼ばれた。この軍拡競争により、1970年代の**デタント**（緊張緩和）は終焉を迎えた。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. レーガン政権がSDI（スター・ウォーズ計画）を推進した主な目的として、最も適切なものはどれか？",
+                        options: [
+                            "ソ連との平和共存を宣言するため", 
+                            "ソ連の経済力を疲弊させ、軍拡競争で優位に立つため", 
+                            "ソ連との核軍縮条約を締結するため", 
+                            "東西ヨーロッパ間の貿易を促進するため"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「ソ連の経済力を疲弊させ、軍拡競争で優位に立つため」です。SDIはソ連に追随を強要し、ソ連経済を圧迫して冷戦を優位に進めることを目的としました。りりちゃんの熱血対決戦略ですね！"
+                    },
+                    {
+                        question: "Q2. 1980年代後半のソ連の指導者で、アメリカのレーガン大統領との間で冷戦終結に向けた会談を行った人物は誰か？",
+                        options: [
+                            "ブレジネフ", 
+                            "アンドロポフ", 
+                            "ゴルバチョフ", 
+                            "フルシチョフ"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「ゴルバチョフ」です。ゴルバチョフはソ連内部の改革を進めるとともに、レーガン（後にブッシュ父）と会談を重ね、冷戦終結を主導しました。ブレジネフはデタント期、フルシチョフは平和共存時代の指導者です。"
+                    }
+                ]
+            },
+            {
+                name: "純粋みき",
+                color: "bg-purple-500",
+                theme: "深層改革！ペレストロイカ (1985年～)",
+                comment: "冷たい対立はダメ。ソ連の**ゴルバチョフ**書記長は、**ペレストロイカ**（改革）っていう大きな変化を内部から起こしたの。みきは、難しい問題も構造から変えていくよ！",
+                facts: [
+                    { title: "📝 基本事実：ゴルバチョフの改革", type: 'basic', detail: "ソ連の指導者**ゴルバチョフ**が推進した、ソ連の経済・政治を立て直すための改革（**ペレストロイカ**）と情報公開（**グラスノスチ**）。" },
+                    { title: "🚨 受験ハイレベル知識：改革の失敗と連邦崩壊", type: 'exam', detail: "ペレストロイカは市場経済の部分導入を目指したが失敗し、経済の混乱と民族の独立運動を招いた。**バルト三国**（リトアニアなど）の独立要求が高まり、最終的に**1991年**の**ソ連解体**につながった。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. ゴルバチョフ書記長が進めた二つの主要な政策とその内容の組合せとして正しいものは？",
+                        options: [
+                            "ペレストロイカ：情報公開 / グラスノスチ：経済改革",
+                            "ペレストロイカ：経済改革 / グラスノスチ：情報公開",
+                            "デタント：緊張緩和 / ペレストロイカ：対決姿勢",
+                            "グラスノスチ：軍拡競争 / ペレストロイカ：ソ連邦拡大"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「ペレストロイカ：経済改革 / グラスノスチ：情報公開」です。ペレストロイカが構造改革、グラスノスチが情報公開（透明性）です。"
+                    },
+                    {
+                        question: "Q2. ソ連解体（1991年）に直接的につながった出来事として、最も適切なものはどれか？",
+                        options: [
+                            "チェルノブイリ原発事故の発生", 
+                            "ソ連共産党による保守派クーデターの失敗", 
+                            "バルト三国を除く全ての共和国の独立承認", 
+                            "ワルシャワ条約機構の強化"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「ソ連共産党による保守派クーデターの失敗」です。1991年8月に保守派がゴルバチョフを監禁するクーデターを起こしましたが失敗。これによりゴルバチョフの権威が失墜し、各共和国の独立が一気に加速し、ソ連解体に至りました。"
+                    }
+                ]
+            },
+            {
+                name: "虹羽みに",
+                color: "bg-sky-500",
+                theme: "フィナーレ！冷戦終結 (1989年～)",
+                comment: "やったー！冷戦の終結を公式に宣言した場所、それが**1989年12月**の**マルタ会談**だよ！みにの色みたいに、**冷戦終結**で世界はクリーンな新しい時代へ！",
+                facts: [
+                    { title: "📝 基本事実：冷戦終結の象徴的な出来事", type: 'basic', detail: "**1989年11月**に**ベルリンの壁が崩壊**し、東西ドイツ統一（1990年）のきっかけに。**1989年12月**の**マルタ会談**で冷戦の終結が公式に宣言された。" },
+                    { title: "🚨 受験ハイレベル知識：東欧革命の連鎖", type: 'exam', detail: "冷戦終結の背景には、ソ連の支配下にあった東欧諸国の民主化運動（**東欧革命**）の連鎖がある。特にチェコスロバキアの**ビロード革命**（無血革命）やポーランドの**「連帯」**の動きは重要。冷戦終結は**1990年**の**ドイツ統一**へと繋がった。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 冷戦終結の象徴とされる出来事の正しい時系列はどれか？",
+                        options: [
+                            "マルタ会談 → ベルリンの壁崩壊 → 東西ドイツ統一",
+                            "東西ドイツ統一 → ベルリンの壁崩壊 → マルタ会談",
+                            "ベルリンの壁崩壊 → マルタ会談 → 東西ドイツ統一",
+                            "東西ドイツ統一 → マルタ会談 → ベルリンの壁崩壊"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「ベルリンの壁崩壊（1989年11月） → マルタ会談（1989年12月） → 東西ドイツ統一（1990年）」です。流れを正確に覚えましょう。"
+                    },
+                    {
+                        question: "Q2. 1989年にルーマニアで起きた東欧革命に関する記述として、最も適切なものは？",
+                        options: [
+                            "ポーランドの「連帯」が政権を奪取した。",
+                            "チャウシェスク独裁政権が崩壊し、唯一武力衝突が起きた。",
+                            "チェコスロバキアで無血のビロード革命が起きた。",
+                            "ハンガリーが最初に社会主義体制を放棄した。"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「チャウシェスク独裁政権が崩壊し、唯一武力衝突が起きた。」です。他の東欧革命が比較的平和裏に進んだのに対し、ルーマニアは武力弾圧と激しい戦闘が発生しました。"
+                    }
+                ]
+            },
+            {
+                name: "空詩かれん",
+                color: "bg-indigo-500",
+                theme: "調和の旋律！プラザ合意 (1985年)",
+                comment: "国際協調で調和を取り戻しましょう。**1985年**の**プラザ合意**は、G5が協力してドル高を是正し、急激な円高を進めたんだ。青のようにクールに、問題解決へ！",
+                facts: [
+                    { title: "📝 基本事実：G5とドル高是正", type: 'basic', detail: "**1985年**、G5（日・米・英・仏・**西独**）がニューヨークのプラザホテルで合意。アメリカの**ドル高**を是正するための協調介入で、結果的に急激な**円高**が進行した。" },
+                    { title: "🚨 受験ハイレベル知識：日本の対応とバブルの種", type: 'exam', detail: "プラザ合意の原因はアメリカの**双子の赤字**。急激な円高に直面した日本政府は、不況を防ぐため**公定歩合を引き下げる金融緩和策**をとり、これが市場に過剰な資金を供給し、後の**バブル景気**を招いた。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 1985年のプラザ合意の目的と、それに参加した国の組合せとして**誤っている**ものはどれか？",
+                        options: [
+                            "目的：ドル高是正 / 参加国：日本",
+                            "目的：円高是正 / 参加国：アメリカ",
+                            "目的：ドル高是正 / 参加国：西ドイツ",
+                            "目的：貿易不均衡の是正 / 参加国：イギリス"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「目的：円高是正 / 参加国：アメリカ」です。目的はドル高の是正（切り下げ）です。"
+                    },
+                    {
+                        question: "Q2. プラザ合意の結果、円高不況を避けるために日本がとった金融政策は、その後のどのような結果を招いたか？",
+                        options: [
+                            "輸出企業が競争力を失い、長期不況に突入した",
+                            "金融緩和により資金が不動産や株式市場に流れ、バブル景気を招いた",
+                            "公定歩合引き上げにより、地価が安定した",
+                            "アメリカの貿易黒字が大幅に改善し、日米摩擦が完全に解消した"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「金融緩和により資金が不動産や株式市場に流れ、バブル景気を招いた」です。金融緩和（低金利政策）がバブルの主因となりました。"
+                    }
+                ]
+            },
+            {
+                name: "福丸うさ",
+                color: "bg-yellow-500",
+                theme: "緊急警告！双子の赤字 (1980年代)",
+                comment: "ぴょんぴょん！アメリカはピンチ！貿易赤字と財政赤字の**双子の赤字**で経済に黄信号が点滅！摩擦解消が急務よ！",
+                facts: [
+                    { title: "📝 基本事実：赤字の内訳", type: 'basic', detail: "1980年代のアメリカが抱えていた、**貿易赤字**と**財政赤字**の両方を指す言葉。日本の貿易黒字と並んで**日米経済摩擦**の主な原因となった。" },
+                    { title: "🚨 受験ハイレベル知識：レーガノミクスが原因", type: 'exam', detail: "**財政赤字**は、**レーガノミクス**（サプライサイド経済学）における**大型減税**と**軍事費（SDI）の増加**が原因。**貿易赤字**は、高金利政策による**ドル高**が原因で、アメリカ製品の国際競争力が低下したため。この二つの原因を区別して覚えること。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 「双子の赤字」のうち、特に財政赤字を拡大させたアメリカのレーガン政権の政策として適切な記述はどれか？",
+                        options: [
+                            "公定歩合を下げて景気刺激を図った", 
+                            "軍事費を大幅に削減し、社会保障を拡充した", 
+                            "大型減税を実施し、軍事費を大幅に増加させた", 
+                            "日本に対して市場開放の要求を撤回した"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「大型減税を実施し、軍事費を大幅に増加させた」です。レーガノミクスの核心です。"
+                    },
+                    {
+                        question: "Q2. アメリカの貿易赤字が拡大した主な要因として、当時アメリカがとっていた政策の影響として正しいものはどれか？",
+                        options: [
+                            "高金利政策によりドル安となり、輸入が増加した",
+                            "公定歩合引き下げによりインフレが進行した",
+                            "高金利政策によりドル高となり、アメリカ製品の国際競争力が低下した",
+                            "貿易規制を撤廃したため、輸入が大幅に減少した"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「高金利政策によりドル高となり、アメリカ製品の国際競争力が低下した」です。ドル高によって輸入品が安くなり、輸出品が高くなったため、貿易赤字が拡大しました。"
+                    }
+                ]
+            },
+            {
+                name: "小熊まむ",
+                color: "bg-orange-500",
+                theme: "絶好調！バブル景気 (1986年～1991年)",
+                comment: "まむ、絶好調！日本の貿易は黒字が溢れて、このオレンジみたいな熱狂が**バブル景気**につながるの！勢いがあるからこそ、アメリカとの摩擦が激しくなったんだよ！",
+                facts: [
+                    { title: "📝 基本事実：資産価格の異常な高騰", type: 'basic', detail: "プラザ合意後の**公定歩合引き下げ（金融緩和）**を背景に、**土地**や**株式**などの資産価格が実態とかけ離れて高騰した日本の好況期。日本経済の**円高不況**を克服するための金融政策が裏目に出た。" },
+                    { title: "🚨 受験ハイレベル知識：バブル崩壊と経済摩擦", type: 'exam', detail: "バブル崩壊（**1991年**頃）により、金融機関の**不良債権**問題が深刻化し、長期の景気後退期（**失われた10年**）へ突入。また、この時期、日米間の経済摩擦は激しく、貿易不均衡の是正を目的とした**日米構造協議**（1989-1990年）が行われた。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 日本のバブル景気を直接的に招いた金融政策と、その政策がとられた原因の組合せとして正しいものは？",
+                        options: [
+                            "原因：円高不況 / 政策：公定歩合の引き下げ（金融緩和）",
+                            "原因：双子の赤字 / 政策：公定歩合の引き上げ（金融引き締め）",
+                            "原因：プラザ合意 / 政策：増税による財政再建",
+                            "原因：貿易黒字縮小 / 政策：輸入規制の強化"
+                        ],
+                        correctIndex: 0,
+                        explanation: "正解は「原因：円高不況 / 政策：公定歩合の引き下げ（金融緩和）」です。"
+                    },
+                    {
+                        question: "Q2. バブル崩壊後の日本経済を特徴づける現象として、最も適切なものは？",
+                        options: [
+                            "貿易黒字の劇的な減少と輸出競争力の回復",
+                            "金融機関における不良債権の深刻化と長期的なデフレ傾向",
+                            "中東への自衛隊派遣による国際貢献の本格化",
+                            "ITバブルの到来による株価の劇的な高騰"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「金融機関における不良債権の深刻化と長期的なデフレ傾向」です。バブル崩壊は金融システムに大きな傷を残し、「失われた10年」と呼ばれる長期不況の原因となりました。"
+                    }
+                ]
+            },
+            {
+                name: "若葉のあ",
+                color: "bg-green-500",
+                theme: "政権解説！リクルート事件/PKO (1989年～)",
+                comment: "**竹下内閣**の**リクルート事件**で、せっかくの若葉が枯れちゃった...。その後、**宮沢内閣**が**PKO協力法**で国際貢献の道を開いたよ！",
+                facts: [
+                    { title: "📝 基本事実：事件と新税の導入", type: 'basic', detail: "**竹下登内閣**は、**1989年**に**消費税**を導入したが、未公開株譲渡を巡る贈収賄事件である**リクルート事件**で支持を失い退陣した。" },
+                    { title: "🚨 受験ハイレベル知識：湾岸戦争と国際貢献", type: 'exam', detail: "**PKO協力法（1992年）**は、**宮沢喜一内閣**時代に成立。**1991年**の**湾岸戦争**で日本が十分な人的貢献ができなかった反省から、国際連合の**平和維持活動（PKO）**への自衛隊の参加を可能にした。日本の国際貢献のあり方を問う重要問題である。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 以下の出来事を古い順に正しく並べたものはどれか？",
+                        options: [
+                            "消費税導入 → PKO協力法成立 → 湾岸戦争",
+                            "湾岸戦争 → 消費税導入 → PKO協力法成立",
+                            "消費税導入 → 湾岸戦争 → PKO協力法成立",
+                            "PKO協力法成立 → 湾岸戦争 → 消費税導入"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「消費税導入（竹下内閣/1989年）→ 湾岸戦争（海部内閣/1991年）→ PKO協力法成立（宮沢内閣/1992年）」です。年号と内閣の対応を正確に覚えましょう。"
+                    },
+                    {
+                        question: "Q2. 日本でPKO協力法が成立する国際的背景となった出来事は何か？",
+                        options: [
+                            "ベトナム戦争の終結",
+                            "第二次中東戦争の勃発",
+                            "湾岸戦争での日本の人的貢献の遅れ",
+                            "冷戦終結による国連軍の創設"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「湾岸戦争での日本の人的貢献の遅れ」です。湾岸戦争で多額の資金援助はしたものの、人的貢献ができなかったことから、国際社会からの批判を受け、PKO協力法制定の議論が加速しました。"
+                    }
+                ]
+            },
+            {
+                name: "あいす",
+                color: "bg-gray-500",
+                theme: "リセット！55年体制の崩壊 (1993年)",
+                comment: "汚職でドロドロになった政界を私がリセット！**細川護熙**が非自民連立を組んで**政権交代**！**55年体制は崩壊**！あいすの白は、新しい時代のクリーンな象徴！",
+                facts: [
+                    { title: "📝 基本事実：非自民連立政権の誕生", type: 'basic', detail: "政治腐敗への国民の不信が高まり、**1993年**に非自民の**細川護熙**を首班とする連立政権が発足。**自民党の一党優位**が続いた**55年体制**が崩壊した。" },
+                    { title: "🚨 受験ハイレベル知識：政治改革の核心", type: 'exam', detail: "細川内閣は、政治腐敗の根源とされた**中選挙区制**を廃止し、**小選挙区比例代表並立制**を導入する**政治改革**を成立させた。中選挙区制は多額の選挙費用（金権政治）を生み出す原因とされていた。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 細川護熙内閣が最大の公約として成立させ、従来の金権政治の温床とされた中選挙区制を廃止した選挙制度改革の名称は？",
+                        options: [
+                            "公職選挙法", 
+                            "小選挙区比例代表並立制", 
+                            "完全比例代表制", 
+                            "完全大選挙区制"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「小選挙区比例代表並立制」です。この制度導入が、日本の政治の枠組みを大きく変えました。"
+                    },
+                    {
+                        question: "Q2. 1993年に55年体制が崩壊した際の政権は、次のうちどれか？",
+                        options: [
+                            "自民党単独政権", 
+                            "自民党と社会党の連立政権", 
+                            "非自民・非共産による連立政権", 
+                            "自民党と共産党による連立政権"
+                        ],
+                        correctIndex: 2,
+                        explanation: "正解は「非自民・非共産による連立政権」です。細川護熙を首班とし、自民党と共産党を除く8党派（新党さきがけを含む）が参加した「反自民」の連立政権でした。"
+                    }
+                ]
+            },
+            {
+                name: "小熊まむ",
+                color: "bg-orange-500",
+                theme: "絶好調！バブル景気 (1986年～1991年)",
+                comment: "まむ、絶好調！日本の貿易は黒字が溢れて、このオレンジみたいな熱狂が**バブル景気**につながるの！勢いがあるからこそ、アメリカとの摩擦が激しくなったんだよ！",
+                facts: [
+                    { title: "📝 基本事実：資産価格の異常な高騰", type: 'basic', detail: "プラザ合意後の**公定歩合引き下げ（金融緩和）**を背景に、**土地**や**株式**などの資産価格が実態とかけ離れて高騰した日本の好況期。日本経済の**円高不況**を克服するための金融政策が裏目に出た。" },
+                    { title: "🚨 受験ハイレベル知識：バブル崩壊と経済摩擦", type: 'exam', detail: "バブル崩壊（**1991年**頃）により、金融機関の**不良債権**問題が深刻化し、長期の景気後退期（**失われた10年**）へ突入。また、この時期、日米間の経済摩擦は激しく、貿易不均衡の是正を目的とした**日米構造協議**（1989-1990年）が行われた。" }
+                ],
+                quizzes: [
+                    {
+                        question: "Q1. 日本のバブル景気を直接的に招いた金融政策と、その政策がとられた原因の組合せとして正しいものは？",
+                        options: [
+                            "原因：円高不況 / 政策：公定歩合の引き下げ（金融緩和）",
+                            "原因：双子の赤字 / 政策：公定歩合の引き上げ（金融引き締め）",
+                            "原因：プラザ合意 / 政策：増税による財政再建",
+                            "原因：貿易黒字縮小 / 政策：輸入規制の強化"
+                        ],
+                        correctIndex: 0,
+                        explanation: "正解は「原因：円高不況 / 政策：公定歩合の引き下げ（金融緩和）」です。"
+                    },
+                    {
+                        question: "Q2. バブル崩壊後の日本経済を特徴づける現象として、最も適切なものは？",
+                        options: [
+                            "貿易黒字の劇的な減少と輸出競争力の回復",
+                            "金融機関における不良債権の深刻化と長期的なデフレ傾向",
+                            "中東への自衛隊派遣による国際貢献の本格化",
+                            "ITバブルの到来による株価の劇的な高騰"
+                        ],
+                        correctIndex: 1,
+                        explanation: "正解は「金融機関における不良債権の深刻化と長期的なデフレ傾向」です。バブル崩壊は金融システムに大きな傷を残し、「失われた10年」と呼ばれる長期不況の原因となりました。"
+                    }
+                ]
+            },
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabMenu = document.getElementById('tab-menu');
+            const tabContentArea = document.getElementById('tab-content-area');
+
+            // 1. タブメニュー（ボタン）の生成
+            memberData.forEach((member, index) => {
+                const button = document.createElement('button');
+                button.id = `tab-${member.name}`;
+                button.className = `tab-button px-5 py-3 text-sm md:text-base font-semibold text-white ${member.color} rounded-t-xl border-t-4 border-l-2 border-r-2 border-b-2 border-white`;
+                button.textContent = member.name;
+                button.setAttribute('data-member', member.name);
+
+                // 2. コンテンツエリアの生成と非表示設定
+                const contentDiv = document.createElement('div');
+                contentDiv.id = `content-${member.name}`;
+                contentDiv.className = 'hidden'; // 初期状態は非表示
+
+                // コンテンツのHTML生成
+                contentDiv.innerHTML = generateMemberContent(member);
+                tabContentArea.appendChild(contentDiv);
+
+                // 3. クリックイベントリスナーの追加
+                button.addEventListener('click', () => {
+                    activateTab(member.name);
+                });
+
+                tabMenu.appendChild(button);
+            });
+
+            // 初期表示は最初のメンバー
+            if (memberData.length > 0) {
+                activateTab(memberData[0].name);
+            }
+            
+            // 4. クイズのクリックイベントリスナーをまとめて設定
+            tabContentArea.addEventListener('click', (event) => {
+                if (event.target.classList.contains('quiz-option-btn')) {
+                    handleQuizAnswer(event.target);
+                }
+            });
+
+            /**
+             * メンバーのコンテンツHTMLを生成する関数
+             * @param {Object} member - メンバーデータオブジェクト
+             */
+            function generateMemberContent(member) {
+                
+                // コメント（アピール）部分
+                let html = `
+                    <div class="p-6 mb-8 rounded-xl shadow-md border-l-8 border-pink-500 bg-pink-50">
+                        <p class="member-comment text-pink-700">${member.name}（${member.color.split('-')[1]}）の解説：${member.theme}</p>
+                        <p class="text-gray-800 text-lg">「${member.comment.replace(/\*\*(.*?)\*\*/g, '<span class="history-fact">$1</span>')}」</p>
+                    </div>
+                    <h3 class="font-bold text-2xl text-blue-700 border-b-2 border-blue-300 pb-2 mb-4">📚 【${member.name}】が担当する重要事実</h3>
+                    <div class="space-y-4 mb-10">
+                `;
+
+                // 事実確認カード部分
+                member.facts.forEach(fact => {
+                    const isExamFact = fact.type === 'exam';
+                    const factColor = isExamFact ? 'exam-fact-card' : 'bg-gray-100 border-gray-500';
+                    const factTitleColor = isExamFact ? 'exam-fact-title' : 'text-gray-800';
+                    const icon = isExamFact ? '🚨 ' : '📝 ';
+                    const borderStyle = isExamFact ? 'border-l-4 border-red-600' : 'border-l-4 border-gray-500';
+                    
+                    html += `
+                        <div class="p-4 rounded-xl shadow-inner ${borderStyle} ${factColor}">
+                            <p class="font-bold text-lg ${factTitleColor} mb-1">${icon}${fact.title}</p>
+                            <p class="text-gray-700 leading-relaxed">${fact.detail.replace(/\*\*(.*?)\*\*/g, '<span class="history-fact font-extrabold">$1</span>')}</p>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`; // .space-y-4 の終了
+                
+                // クイズセクションの追加 (quizzes配列をループ)
+                html += `<h3 class="font-bold text-2xl text-pink-700 border-b-2 border-pink-300 pb-2 mb-4 mt-8">💡 ${member.name}のテーマで実力テスト！（全${member.quizzes.length}問）</h3>`;
+                
+                member.quizzes.forEach((quiz, quizIndex) => {
+                    const quizId = `${member.name}-${quizIndex}`;
+                    let quizHtml = `
+                        <div id="quiz-container-${quizId}" class="quiz-container p-6 bg-white rounded-xl shadow-md border-4 border-pink-400">
+                            <p class="font-bold text-xl mb-4 text-gray-800">${quiz.question}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options-${quizId}">
+                    `;
+                    quiz.options.forEach((option, index) => {
+                        quizHtml += `
+                            <button 
+                                class="quiz-option-btn p-3 rounded-lg bg-pink-50 border-2 border-pink-400 text-gray-800 font-medium hover:bg-pink-100 transition duration-150 text-left"
+                                data-member="${member.name}" 
+                                data-quiz-index="${quizIndex}"
+                                data-index="${index}"
+                            >
+                                <span class="font-extrabold mr-2">${index + 1}.</span> ${option}
+                            </button>
+                        `;
+                    });
+                    quizHtml += `
+                            </div>
+                            <div id="result-${quizId}" class="mt-6 p-4 rounded-lg hidden border-l-4">
+                                <p class="font-bold text-xl mb-2" id="status-${quizId}"></p>
+                                <p class="text-gray-700" id="explanation-${quizId}"></p>
+                            </div>
+                        </div>
+                    `;
+                    html += quizHtml;
+                });
+
+
+                return html;
+            }
+
+
+            /**
+             * 指定されたメンバーのタブをアクティブにし、コンテンツを表示する関数
+             * @param {string} memberName - メンバーの名前
+             */
+            function activateTab(memberName) {
+                // 全てのボタンとコンテンツをリセット
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active', 'z-10', 'text-gray-900', 'border-b-white', 'bg-white', 'text-red-700', 'border-red-500', 'text-purple-700', 'border-purple-500', 'text-sky-700', 'border-sky-500', 'text-orange-700', 'border-orange-500', 'text-yellow-700', 'border-yellow-500', 'text-indigo-700', 'border-indigo-500', 'text-green-700', 'border-green-500', 'text-gray-700', 'border-gray-500');
+                    btn.classList.add('border-b-2', 'text-white');
+                    const member = memberData.find(m => m.name === btn.getAttribute('data-member'));
+                    if (member) {
+                        btn.classList.add(member.color);
+                    }
+                });
+                document.querySelectorAll('#tab-content-area > div').forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                // アクティブなボタンのスタイルを設定
+                const activeBtn = document.getElementById(`tab-${memberName}`);
+                const activeMemberData = memberData.find(m => m.name === memberName);
+
+                if (activeBtn && activeMemberData) {
+                    // タブボタンの色に合わせてアクティブスタイルを設定
+                    activeBtn.classList.add('active');
+                    activeBtn.classList.remove('text-white', activeMemberData.color);
+
+                    // 複雑なアクティブスタイルを動的に適用
+                    const activeColorClassString = {
+                        "bg-red-500": "text-red-700 border-red-500",
+                        "bg-purple-500": "text-purple-700 border-purple-500",
+                        "bg-sky-500": "text-sky-700 border-sky-500",
+                        "bg-orange-500": "text-orange-700 border-orange-500",
+                        "bg-yellow-500": "text-yellow-700 border-yellow-500",
+                        "bg-indigo-500": "text-indigo-700 border-indigo-500",
+                        "bg-green-500": "text-green-700 border-green-500",
+                        "bg-gray-500": "text-gray-700 border-gray-500",
+                    }[activeMemberData.color];
+                    
+                    // InvalidCharacterErrorを回避するため、文字列をスペースで区切り、個別のクラスとして追加する
+                    const activeColorClasses = activeColorClassString.split(' ');
+
+                    activeBtn.classList.add('bg-white', ...activeColorClasses); // スプレッド構文で配列を展開
+                    activeBtn.classList.add('z-10', 'border-b-white');
+                    activeBtn.classList.remove('border-b-2');
+
+                    // コンテンツの表示
+                    const activeContent = document.getElementById(`content-${memberName}`);
+                    activeContent.classList.remove('hidden');
+
+                    // コンテンツエリアのボーダーカラーをアクティブメンバーの色に合わせる
+                    const activeColorClass = activeMemberData.color.replace('bg-', 'border-');
+                    const contentArea = document.getElementById('tab-content-area');
+                    
+                    // 現在のボーダークラスを削除し、新しいクラスを追加
+                    contentArea.className = contentArea.className.split(' ').filter(cls => !cls.startsWith('border-')).join(' ');
+                    contentArea.classList.add(activeColorClass);
+                    
+                    // ボーダーの太さ、パディング、背景色などを維持
+                    contentArea.classList.add('border-4', 'p-6', 'md:p-10', 'bg-white', 'border-t-0', 'rounded-b-2xl', 'rounded-tr-2xl', 'shadow-xl', 'tab-content-card'); 
+                    
+                    // タブ切り替え時にクイズを初期状態に戻す
+                    resetQuiz(memberName);
+                }
+            }
+            
+            /**
+             * クイズの結果表示をリセットする関数
+             * @param {string} memberName - メンバーの名前
+             */
+            function resetQuiz(memberName) {
+                const member = memberData.find(m => m.name === memberName);
+                if (!member) return;
+
+                member.quizzes.forEach((_, quizIndex) => {
+                    const quizId = `${memberName}-${quizIndex}`;
+                    const resultDiv = document.getElementById(`result-${quizId}`);
+                    const optionsDiv = document.getElementById(`options-${quizId}`);
+                    
+                    if (resultDiv) {
+                        resultDiv.classList.add('hidden');
+                        resultDiv.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+                    }
+                    
+                    if (optionsDiv) {
+                        optionsDiv.querySelectorAll('.quiz-option-btn').forEach(btn => {
+                            btn.disabled = false;
+                            btn.classList.remove('bg-green-500', 'text-white', 'border-green-700', 'bg-red-500', 'text-white', 'border-red-700');
+                            btn.classList.add('bg-pink-50', 'hover:bg-pink-100', 'text-gray-800', 'border-pink-400');
+                        });
+                    }
+                });
+            }
+
+
+            /**
+             * クイズの解答処理を行う関数
+             * @param {HTMLElement} clickedButton - クリックされた選択肢ボタン
+             */
+            function handleQuizAnswer(clickedButton) {
+                if (clickedButton.disabled) return;
+
+                const memberName = clickedButton.getAttribute('data-member');
+                const quizIndex = parseInt(clickedButton.getAttribute('data-quiz-index'));
+                const selectedIndex = parseInt(clickedButton.getAttribute('data-index'));
+                const member = memberData.find(m => m.name === memberName);
+                
+                if (!member) return;
+
+                const quiz = member.quizzes[quizIndex];
+                const isCorrect = selectedIndex === quiz.correctIndex;
+                const quizId = `${memberName}-${quizIndex}`;
+
+
+                const resultDiv = document.getElementById(`result-${quizId}`);
+                const statusP = document.getElementById(`status-${quizId}`);
+                const explanationP = document.getElementById(`explanation-${quizId}`);
+                const optionsDiv = document.getElementById(`options-${quizId}`);
+
+                // 1. 全てのボタンを無効化
+                optionsDiv.querySelectorAll('.quiz-option-btn').forEach(btn => {
+                    btn.disabled = true;
+                });
+                
+                // 2. 結果の色とテキストを設定
+                resultDiv.classList.remove('hidden', 'bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+                
+                if (isCorrect) {
+                    statusP.textContent = "🎉 正解です！完璧！";
+                    statusP.classList.add('text-green-700');
+                    statusP.classList.remove('text-red-700');
+                    resultDiv.classList.add('bg-green-100', 'border-green-500');
+                    // 正解ボタンをハイライト
+                    clickedButton.classList.remove('bg-pink-50', 'border-pink-400', 'hover:bg-pink-100', 'text-gray-800');
+                    clickedButton.classList.add('bg-green-500', 'text-white', 'border-green-700');
+                } else {
+                    statusP.textContent = "😭 残念！不正解です。";
+                    statusP.classList.add('text-red-700');
+                    statusP.classList.remove('text-green-700');
+                    resultDiv.classList.add('bg-red-100', 'border-red-500');
+                    
+                    // 不正解ボタンを赤く、正解ボタンを緑でハイライト
+                    clickedButton.classList.remove('bg-pink-50', 'border-pink-400', 'hover:bg-pink-100', 'text-gray-800');
+                    clickedButton.classList.add('bg-red-500', 'text-white', 'border-red-700');
+                    
+                    const correctButton = optionsDiv.querySelector(`.quiz-option-btn[data-quiz-index="${quizIndex}"][data-index="${quiz.correctIndex}"]`);
+                    correctButton.classList.remove('bg-pink-50', 'border-pink-400', 'hover:bg-pink-100', 'text-gray-800');
+                    correctButton.classList.add('bg-green-500', 'text-white', 'border-green-700');
+                }
+                
+                // 3. 解説を表示
+                explanationP.textContent = quiz.explanation;
+            }
+        });
+    </script>
+</body>
+</html>
